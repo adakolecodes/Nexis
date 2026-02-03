@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Jan 14, 2026 at 02:35 PM
+-- Generation Time: Feb 03, 2026 at 08:29 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.3.14
 
@@ -34,16 +34,21 @@ CREATE TABLE IF NOT EXISTS `classes` (
   `class_name` varchar(50) NOT NULL,
   `class_arm` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `classes`
 --
 
 INSERT INTO `classes` (`id`, `class_branch`, `class_name`, `class_arm`) VALUES
-(1, 'Nursery', 'Bronze', 'A,B,C,D'),
-(2, 'Primary', 'Basic1', NULL),
-(3, 'Secondary', 'JSS1', 'A,B,C');
+(6, 'Primary', 'Primary 1', 'A,B,C'),
+(7, 'Secondary', 'JSS1', 'A,B,C,D'),
+(8, 'Secondary', 'JSS2', 'A,B,C,D,E'),
+(9, 'Secondary', 'JSS3', 'A,B'),
+(10, 'Secondary', 'SSS1', NULL),
+(11, 'Secondary', 'SSS2', NULL),
+(12, 'Nursery', 'Nursery 1', NULL),
+(13, 'Nursery', 'Nursery 2', NULL);
 
 -- --------------------------------------------------------
 
@@ -57,8 +62,8 @@ CREATE TABLE IF NOT EXISTS `fee_records` (
   `session` varchar(20) NOT NULL,
   `term` enum('First','Second','Third') NOT NULL,
   `class_name` varchar(50) NOT NULL,
-  `fee_amount` decimal(10,2) NOT NULL,
-  `amount_paid` int NOT NULL,
+  `fee_amount` decimal(12,2) NOT NULL,
+  `amount_paid` decimal(12,2) NOT NULL,
   `date_of_payment` datetime NOT NULL,
   `discount` decimal(10,2) DEFAULT '0.00',
   `payment_method` enum('Cash','Transfer','Bank Deposit') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
@@ -81,7 +86,7 @@ CREATE TABLE IF NOT EXISTS `fee_structure` (
   `class_name` varchar(50) NOT NULL,
   `division` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `gender` enum('Male','Female') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `fee_amount` decimal(10,2) NOT NULL,
+  `fee_amount` decimal(12,2) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `modified_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
@@ -171,7 +176,7 @@ CREATE TABLE IF NOT EXISTS `students` (
   `gender` enum('Male','Female') NOT NULL,
   `date_of_birth` date DEFAULT NULL,
   `class_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `class_arm` varchar(10) DEFAULT NULL,
+  `class_arm` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `residential_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
   `parent_name` varchar(100) DEFAULT NULL,
   `parent_phone` varchar(20) DEFAULT NULL,
@@ -179,7 +184,14 @@ CREATE TABLE IF NOT EXISTS `students` (
   `password` varchar(255) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `students`
+--
+
+INSERT INTO `students` (`id`, `registration_number`, `first_name`, `surname`, `other_names`, `gender`, `date_of_birth`, `class_name`, `class_arm`, `residential_address`, `parent_name`, `parent_phone`, `profile_picture`, `password`, `created_at`) VALUES
+(1, 'NEX0001', 'John', 'Doe', 'Jaden', 'Male', '2000-06-07', 'JSS1', 'A', 'GRA', 'Matt Doe', '+2348012345678', 'uploads/students/student_697fa6cb28263.png', '$2y$10$VAL3p4RuRFWaSxW16VuYjencygAeHPgOEzbIQgf6cjnAC0X4CZTfW', '2026-02-01 20:17:31');
 
 -- --------------------------------------------------------
 
@@ -190,12 +202,18 @@ CREATE TABLE IF NOT EXISTS `students` (
 DROP TABLE IF EXISTS `subjects`;
 CREATE TABLE IF NOT EXISTS `subjects` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `class_id` int NOT NULL,
-  `subject_name` varchar(100) NOT NULL,
+  `subject_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `class_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `class_division` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `fk_subjects_class` (`class_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `subjects`
+--
+
+INSERT INTO `subjects` (`id`, `subject_name`, `class_name`, `class_division`) VALUES
+(2, 'Mathematics', 'JSS1', NULL);
 
 -- --------------------------------------------------------
 
@@ -209,22 +227,19 @@ CREATE TABLE IF NOT EXISTS `users` (
   `staff_number` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `user_role` enum('super_admin','head_of_school','class_teacher','subject_teacher') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `password` varchar(255) NOT NULL,
-  `class_name` varchar(50) NOT NULL,
-  `subject_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `user_branch` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `class_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `subject_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `user_branch` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Constraints for dumped tables
+-- Dumping data for table `users`
 --
 
---
--- Constraints for table `subjects`
---
-ALTER TABLE `subjects`
-  ADD CONSTRAINT `fk_subjects_class` FOREIGN KEY (`class_id`) REFERENCES `classes` (`id`);
+INSERT INTO `users` (`id`, `staff_number`, `user_role`, `password`, `class_name`, `subject_name`, `user_branch`, `created_at`) VALUES
+(1, 'NEX001', 'super_admin', 'admin', '', '', '', '2026-01-28 07:26:23');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
