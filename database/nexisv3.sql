@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Feb 03, 2026 at 08:29 AM
+-- Generation Time: Feb 10, 2026 at 07:10 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.3.14
 
@@ -105,13 +105,23 @@ CREATE TABLE IF NOT EXISTS `scores` (
   `session` varchar(20) NOT NULL,
   `term` enum('First','Second','Third') NOT NULL,
   `class_name` varchar(50) NOT NULL,
-  `assessment_type` enum('First CA','Second CA','Third CA','Exam') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `subject_name` varchar(50) NOT NULL,
-  `score` decimal(5,2) NOT NULL,
+  `first_ca` int DEFAULT NULL,
+  `second_ca` int DEFAULT NULL,
+  `third_ca` int DEFAULT NULL,
+  `exam` int DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `modified_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `scores`
+--
+
+INSERT INTO `scores` (`id`, `registration_number`, `session`, `term`, `class_name`, `subject_name`, `first_ca`, `second_ca`, `third_ca`, `exam`, `created_at`, `modified_at`) VALUES
+(1, 'NEX0001', '2024/2025', 'First', 'JSS1', 'Mathematics', 1, 3, NULL, 80, '2026-02-07 13:46:09', '2026-02-07 14:27:49'),
+(2, 'NEX0002', '2024/2025', 'First', 'JSS1', 'Mathematics', 4, 6, 8, 60, '2026-02-07 13:46:29', '2026-02-07 13:47:24');
 
 -- --------------------------------------------------------
 
@@ -134,6 +144,73 @@ CREATE TABLE IF NOT EXISTS `settings` (
   `modified_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `skills`
+--
+
+DROP TABLE IF EXISTS `skills`;
+CREATE TABLE IF NOT EXISTS `skills` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `registration_number` varchar(50) NOT NULL,
+  `session` varchar(20) NOT NULL,
+  `term` varchar(20) NOT NULL,
+  `class_name` varchar(50) NOT NULL,
+  `skill1` int DEFAULT NULL,
+  `skill2` int DEFAULT NULL,
+  `skill3` int DEFAULT NULL,
+  `skill4` int DEFAULT NULL,
+  `skill5` int DEFAULT NULL,
+  `skill6` int DEFAULT NULL,
+  `skill7` int DEFAULT NULL,
+  `skill8` int DEFAULT NULL,
+  `skill9` int DEFAULT NULL,
+  `skill10` int DEFAULT NULL,
+  `skill11` int DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `skills`
+--
+
+INSERT INTO `skills` (`id`, `registration_number`, `session`, `term`, `class_name`, `skill1`, `skill2`, `skill3`, `skill4`, `skill5`, `skill6`, `skill7`, `skill8`, `skill9`, `skill10`, `skill11`, `created_at`) VALUES
+(1, 'NEX0002', '2024/2025', 'First', 'JSS1', 1, 2, 3, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-07 15:52:19'),
+(2, 'NEX0001', '2024/2025', 'First', 'JSS1', NULL, NULL, NULL, NULL, 5, NULL, NULL, NULL, NULL, NULL, NULL, '2026-02-07 15:52:41');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `skill_names`
+--
+
+DROP TABLE IF EXISTS `skill_names`;
+CREATE TABLE IF NOT EXISTS `skill_names` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `skill_name` varchar(50) NOT NULL,
+  `category` enum('Character Development','Psychomotor Skills') NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `skill_names`
+--
+
+INSERT INTO `skill_names` (`id`, `skill_name`, `category`) VALUES
+(1, 'Punctuality', 'Character Development'),
+(2, 'Attendance', 'Character Development'),
+(3, 'Honesty', 'Character Development'),
+(4, 'Neatness', 'Character Development'),
+(5, 'Self Control', 'Character Development'),
+(6, 'Leadership', 'Character Development'),
+(7, 'Handwriting', 'Psychomotor Skills'),
+(8, 'Sports', 'Psychomotor Skills'),
+(9, 'Drawing', 'Psychomotor Skills'),
+(10, 'Craft', 'Psychomotor Skills'),
+(11, 'Musical Skills', 'Psychomotor Skills');
 
 -- --------------------------------------------------------
 
@@ -184,14 +261,15 @@ CREATE TABLE IF NOT EXISTS `students` (
   `password` varchar(255) NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `students`
 --
 
 INSERT INTO `students` (`id`, `registration_number`, `first_name`, `surname`, `other_names`, `gender`, `date_of_birth`, `class_name`, `class_arm`, `residential_address`, `parent_name`, `parent_phone`, `profile_picture`, `password`, `created_at`) VALUES
-(1, 'NEX0001', 'John', 'Doe', 'Jaden', 'Male', '2000-06-07', 'JSS1', 'A', 'GRA', 'Matt Doe', '+2348012345678', 'uploads/students/student_697fa6cb28263.png', '$2y$10$VAL3p4RuRFWaSxW16VuYjencygAeHPgOEzbIQgf6cjnAC0X4CZTfW', '2026-02-01 20:17:31');
+(1, 'NEX0001', 'John', 'Doe', 'Jaden', 'Male', '2000-06-07', 'JSS1', 'A', 'GRA', 'Matt Doe', '+2348012345678', 'uploads/students/student_697fa6cb28263.png', '$2y$10$VAL3p4RuRFWaSxW16VuYjencygAeHPgOEzbIQgf6cjnAC0X4CZTfW', '2026-02-01 20:17:31'),
+(2, 'NEX0002', 'Clerk', 'Kent', 'Thomas', 'Male', '1980-03-29', 'JSS1', 'A', '', 'Kent', '234567890', NULL, '$2y$10$Qa8uxoU78OgCbNWw7jeoF.Gc1zRyYZEC9sfNPRdHd2MA1IOdwbzxa', '2026-02-07 12:43:47');
 
 -- --------------------------------------------------------
 

@@ -38,6 +38,15 @@ class Student{
         return $student;
     }
 
+    //Get Student By Registration Number
+    function getStudentByRegistrationNumber($registration_number, $pdo){
+        $sql = "SELECT * FROM students WHERE registration_number = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$registration_number]);
+        $student = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $student;
+    }
+
     //Create Student
     function createStudent($first_name, $surname, $other_names, $gender, $date_of_birth, $class_name, $class_arm, $residential_address, $parent_name, $parent_phone, $profile_picture, $password, $pdo){
         

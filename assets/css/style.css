@@ -65,11 +65,6 @@ body.dashboard-page {
     padding: 0;
 }
 
-.row {
-    min-height: 100vh;
-    margin: 0;
-}
-
 /* Left Panel - Login Page */
 .left-panel {
     background: var(--primary-dark);
