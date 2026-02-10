@@ -21,7 +21,6 @@ $_SESSION['term'] = $_GET['term'];
 $_SESSION['class_name'] = $_GET['class_name'];
 $_SESSION['subject_name'] = $_GET['subject_name'];
 
-
 // Create instances
 $studentModel = new Student();
 $resultModel = new Result();
